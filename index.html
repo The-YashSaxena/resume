@@ -3,202 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yash Saxena - Resume</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Yash Saxena | Web Developer</title>
+    <meta name="description" content="Yash Saxena, BCA student and freelance web developer in Delhi. Builds fast, simple websites for local businesses and works with AI coding tools.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a2e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%23a78bfa'%3EYS%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #0b0b14;
+            --bg-2: #1a1a2e;
+            --card: rgba(255, 255, 255, 0.06);
+            --card-line: rgba(255, 255, 255, 0.1);
+            --text: #f3f2fa;
+            --muted: #b7b5cc;
+            --purple: #8a2be2;
+            --blue: #4169e1;
+            --accent: #a78bfa;
+            --grad: linear-gradient(45deg, #8a2be2, #4169e1);
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #000000, #1a1a2e);
-            color: #ffffff;
-            line-height: 1.6;
+            background: linear-gradient(135deg, var(--bg), var(--bg-2)) fixed;
+            color: var(--text);
+            line-height: 1.65;
             overflow-x: hidden;
         }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        section {
-            padding: 100px 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hero {
-            text-align: center;
-            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
-        }
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, #8a2be2, #4169e1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero h2 {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 15px 30px;
-            margin: 10px;
-            background: linear-gradient(45deg, #8a2be2, #4169e1);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 50px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.1);
+        a { color: var(--accent); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        .top {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(11, 11, 20, 0.8);
             backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 30px;
-            margin: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s;
+            border-bottom: 1px solid var(--card-line);
         }
-        .card:hover {
-            transform: translateY(-10px);
+        .top .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+        .brand { font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+        .top nav { display: flex; gap: 22px; }
+        .top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+        .top nav a:hover { color: var(--text); }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        section h2 { font-size: 2rem; margin-bottom: 28px; }
+        section h2::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 8px; border-radius: 4px; background: var(--grad); }
+
+        .hero { text-align: center; padding: 110px 0 90px; background: radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.18) 0%, transparent 65%); }
+        .hero h1 {
+            font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 700; line-height: 1.15; margin-bottom: 16px;
+            background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+        .hero h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 500; margin-bottom: 22px; min-height: 1.6em; }
+        .hero h2::after { display: none; }
+        .hero p { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin: 0 auto 34px; }
+
+        .btn {
+            display: inline-block; padding: 13px 28px; margin: 6px;
+            background: var(--grad); color: #fff; text-decoration: none; font-weight: 500;
+            border-radius: 50px; border: 0; cursor: pointer; font: inherit;
+            transition: transform 0.25s, box-shadow 0.25s;
         }
-        .skill-bar {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            height: 20px;
-            margin-top: 10px;
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3); }
+        .btn.ghost { background: transparent; border: 1px solid var(--card-line); }
+        .btn.small { padding: 8px 18px; margin: 14px 0 0; font-size: 0.92rem; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--card-line);
+            backdrop-filter: blur(10px); border-radius: 16px; padding: 26px;
         }
-        .skill-fill {
-            height: 100%;
-            background: linear-gradient(45deg, #8a2be2, #4169e1);
-            border-radius: 10px;
-            transition: width 1s;
+        .card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+        .card p { color: var(--muted); }
+        .meta { font-size: 0.92rem; color: var(--accent); margin-bottom: 10px; }
+        .stack { display: grid; gap: 20px; }
+        .card ul { padding-left: 20px; color: var(--muted); }
+        .card li { margin: 4px 0; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .tag {
+            display: inline-block; font-size: 0.78rem; padding: 2px 10px; margin-left: 6px; vertical-align: middle;
+            border-radius: 999px; border: 1px solid var(--card-line); color: var(--muted); font-weight: 400;
         }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
+        .tech { font-size: 0.9rem; margin-top: 10px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .chips span { padding: 6px 14px; border-radius: 999px; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.25); font-size: 0.92rem; }
+
+        .contact-form { display: grid; gap: 12px; margin-top: 18px; }
+        .contact-form label { font-size: 0.92rem; color: var(--muted); }
         .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 15px;
-            margin: 10px 0;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            border-radius: 10px;
-            color: #fff;
+            width: 100%; padding: 13px 14px; margin-top: 4px;
+            background: rgba(255, 255, 255, 0.07); border: 1px solid var(--card-line); border-radius: 10px;
+            color: var(--text); font: inherit;
         }
-        .contact-form button {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(45deg, #8a2be2, #4169e1);
-            border: none;
-            border-radius: 10px;
-            color: #fff;
-            cursor: pointer;
-            transition: transform 0.3s;
+        .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+        .hidden { display: none; }
+
+        footer { text-align: center; padding: 26px 20px; color: var(--muted); border-top: 1px solid var(--card-line); font-size: 0.92rem; }
+
+        .typing.is-typing { border-right: 2px solid var(--purple); animation: blink 1s infinite; padding-right: 4px; }
+        @keyframes blink { 0%, 50% { border-color: transparent; } 51%, 100% { border-color: var(--purple); } }
+
+        .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.6s, transform 0.6s; }
+        .js .reveal.active { opacity: 1; transform: none; }
+
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        @media (max-width: 640px) {
+            .top nav { gap: 14px; }
+            .top nav a.wide { display: none; }
+            section { padding: 56px 0; }
+            section h2 { font-size: 1.6rem; }
         }
-        .contact-form button:hover {
-            transform: translateY(-5px);
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.5);
-        }
-        .typing {
-            border-right: 2px solid #8a2be2;
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            0%, 50% { border-color: transparent; }
-            51%, 100% { border-color: #8a2be2; }
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.6s, transform 0.6s;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero h2 { font-size: 1.2rem; }
-            .hero p { font-size: 1rem; }
-            section { padding: 50px 0; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+            .btn { transition: none; }
         }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+    <header class="top">
+        <div class="container">
+            <a class="brand" href="#hero">Yash Saxena</a>
+            <nav aria-label="Main">
+                <a href="#experience" class="wide">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills" class="wide">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
     <section id="hero" class="hero">
         <div class="container">
             <h1>Hi, I'm Yash Saxena</h1>
-            <h2 class="typing">Aspiring Python Developer | Future AI & ML Engineer</h2>
-            <p>A passionate BCA student focused on building strong foundations in programming and aiming to specialize in Artificial Intelligence and Machine Learning.</p>
-            <a href="#" class="btn">Download Resume</a>
-            <a href="#contact" class="btn">Contact Me</a>
+            <h2 class="typing">Web Developer | Agentic Coder</h2>
+            <p>BCA student and freelance web developer in Delhi. I build fast, simple websites for local businesses and use AI coding agents to ship faster.</p>
+            <a href="#projects" class="btn">See my projects</a>
+            <a href="#contact" class="btn ghost">Contact me</a>
         </div>
     </section>
 
     <section id="about" class="reveal">
         <div class="container">
-            <h2>About Me</h2>
+            <h2>About me</h2>
             <div class="card">
-                <p>I am a dedicated learner with a strong interest in technology and problem-solving. As a BCA student in my 2nd year, I am currently building strong programming fundamentals. My long-term focus is on specializing in Artificial Intelligence and Machine Learning. I am fluent in English and possess strong communication skills, making me effective in team collaborations.</p>
+                <p>I'm in the 3rd year (6th semester) of a BCA at St. Andrews Institute of Technology and Management, Gurugram. I also spent 6 months at an e-commerce company doing product cataloging and marketing, so I know what a business needs from its website: clear products, quick answers and easy ways to get in touch.</p>
+                <p style="margin-top: 12px">Now I run <a href="https://nukkad-digital.netlify.app" target="_blank" rel="noopener">Nukkad Digital</a>, where I make websites for local shops and cafes. I work with AI coding tools like Claude Code and Codex, and I'm growing towards agentic coding: building and directing AI agents that do real work.</p>
             </div>
         </div>
     </section>
 
-    <section id="skills" class="reveal">
+    <section id="experience" class="reveal">
         <div class="container">
-            <h2>Skills</h2>
-            <div class="skills-grid">
+            <h2>Experience</h2>
+            <div class="stack">
                 <div class="card">
-                    <h3>Technical Skills</h3>
-                    <p>HTML</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
-                    <p>CSS</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
-                    <p>JavaScript</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
-                    <p>C (Fundamentals)</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 65%;"></div></div>
-                    <p>C++ (Fundamentals)</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 60%;"></div></div>
-                    <p>Python (Learning Phase)</p>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 50%;"></div></div>
+                    <h3>Freelance Web Developer</h3>
+                    <p class="meta">Nukkad Digital (self-employed) · 2025 to present</p>
+                    <ul>
+                        <li>Design and build mobile-first websites for small businesses with HTML, CSS and JavaScript.</li>
+                        <li>Make free sample designs for local cafes and shops before they decide.</li>
+                        <li>Publish sites on Netlify with GitHub, including working enquiry forms.</li>
+                        <li>Use AI coding agents (Claude Code, Codex) to plan, build and test faster.</li>
+                    </ul>
                 </div>
                 <div class="card">
-                    <h3>Soft Skills</h3>
+                    <h3>Cataloging and Marketing</h3>
+                    <p class="meta">E-commerce company · 6 months</p>
                     <ul>
-                        <li>Communication</li>
-                        <li>Fluent English</li>
-                        <li>Dedicated Learner</li>
-                        <li>Quick Learner</li>
-                        <li>Team Collaboration</li>
+                        <li>Listed and organised products in the online catalog.</li>
+                        <li>Worked on marketing for the online store.</li>
                     </ul>
                 </div>
             </div>
@@ -208,24 +187,63 @@
     <section id="projects" class="reveal">
         <div class="container">
             <h2>Projects</h2>
-            <div class="projects-grid">
+            <div class="grid">
                 <div class="card">
-                    <h3>Calculator</h3>
-                    <p>Simple calculator built using web technologies. Focused on logic building and UI fundamentals.</p>
-                    <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
-                    <a href="#" class="btn">View Project</a>
+                    <h3>Nukkad Digital</h3>
+                    <p>My web studio's website: services, sample work, FAQ and an enquiry form. Dark and light mode, built to load fast on phones.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript, Netlify Forms</p>
+                    <a href="https://nukkad-digital.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
+                </div>
+                <div class="card">
+                    <h3>Daily Rhythm</h3>
+                    <p>A daily routine and habit tracker. Saves your tasks in the browser so they are still there tomorrow.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript, localStorage</p>
+                    <a href="https://daily-rhythmm.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
+                </div>
+                <div class="card">
+                    <h3>The Vintage Cafe <span class="tag">Sample project</span></h3>
+                    <p>A concept website for a cafe, made to show cafe owners what their site could look like.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+                    <a href="https://thevintagecafee.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
+                </div>
+                <div class="card">
+                    <h3>Silent Steps</h3>
+                    <p>A website for a comfortable-shoes brand, with a clean, responsive layout.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS</p>
+                    <a href="https://aquamarine-gecko-3447fd.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
+                </div>
+                <div class="card">
+                    <h3>Whispered Walks</h3>
+                    <p>A multi-section website focused on structured layout and styling.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS</p>
+                    <a href="https://whispered-walks.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
                 </div>
                 <div class="card">
                     <h3>Emoji Selector</h3>
-                    <p>Interactive emoji picker project. Improved DOM manipulation skills.</p>
-                    <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
-                    <a href="#" class="btn">View Project</a>
+                    <p>An interactive emoji picker. Practice in DOM manipulation and event handling.</p>
+                    <p class="tech"><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+                    <a href="https://emoji-selectorr.netlify.app" class="btn small" target="_blank" rel="noopener">View live</a>
+                </div>
+            </div>
+            <p style="margin-top: 22px; color: var(--muted)">All code is on <a href="https://github.com/The-YashSaxena" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="reveal">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Comfortable with</h3>
+                    <div class="chips"><span>HTML</span><span>CSS</span><span>Responsive design</span><span>Git and GitHub</span><span>Netlify</span></div>
                 </div>
                 <div class="card">
-                    <h3>Whispered Walks (Website)</h3>
-                    <p>A website project showcasing structured layout and styling. Demonstrates front-end fundamentals.</p>
-                    <p><strong>Technologies:</strong> HTML, CSS</p>
-                    <a href="#" class="btn">View Project</a>
+                    <h3>Learning</h3>
+                    <div class="chips"><span>JavaScript</span><span>Python</span><span>C</span><span>C++</span></div>
+                </div>
+                <div class="card">
+                    <h3>Tools and work</h3>
+                    <div class="chips"><span>Claude Code</span><span>Codex</span><span>Excel</span><span>Product cataloging</span><span>Digital marketing</span></div>
                 </div>
             </div>
         </div>
@@ -236,17 +254,23 @@
             <h2>Education</h2>
             <div class="card">
                 <h3>Bachelor of Computer Applications (BCA)</h3>
-                <p>Currently in 2nd Year</p>
-                <p>Focus Areas: Programming Fundamentals, Web Development, Data Structures</p>
+                <p class="meta">St. Andrews Institute of Technology and Management, Gurugram</p>
+                <p>3rd year, 6th semester. Programming fundamentals, web development and data structures.</p>
             </div>
         </div>
     </section>
 
-    <section id="vision" class="reveal">
+    <section id="certifications" class="reveal">
         <div class="container">
-            <h2>Career Vision</h2>
+            <h2>Certifications</h2>
             <div class="card">
-                <p>My goal is to become a proficient Python Developer, then specialize in Artificial Intelligence and Machine Learning. I am interested in long-term tech roles that allow for continuous learning and innovation in cutting-edge technologies.</p>
+                <ul>
+                    <li>Python Programming, TuteDude (2026)</li>
+                    <li>Web Development Training, St. Andrews (2025)</li>
+                    <li>Web Development Certification, Webs Jyoti (2025)</li>
+                    <li>Advanced Excel and Data Analysis, Webs Jyoti (2025)</li>
+                    <li>Full Stack Training, Kreativan Technologies (2024)</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -255,61 +279,58 @@
         <div class="container">
             <h2>Contact</h2>
             <div class="card">
-                <p><strong>Name:</strong> Yash Saxena</p>
-                <p><strong>Location:</strong> Delhi, India</p>
-                <p><strong>Email:</strong> your.email@example.com</p>
-                <p><strong>LinkedIn:</strong> linkedin.com/in/yourprofile</p>
-                <p><strong>GitHub:</strong> github.com/yourusername</p>
-                <form class="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
-                    <button type="submit">Send Message</button>
+                <p>Based in Delhi, India. Find my code on <a href="https://github.com/The-YashSaxena" target="_blank" rel="noopener">GitHub</a>, or send me a message here and I'll reply within a day.</p>
+                <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p class="hidden"><label>Leave this empty: <input name="website"></label></p>
+                    <label>Your name <input type="text" name="name" autocomplete="name" required></label>
+                    <label>Your email or phone <input type="text" name="contact" autocomplete="email" required></label>
+                    <label>Message <textarea name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="btn" style="margin: 6px 0 0">Send message</button>
                 </form>
             </div>
         </div>
     </section>
+    </main>
 
     <footer>
-        <p>&copy; 2023 Yash Saxena. All rights reserved.</p>
+        <p>&copy; <span data-year>2026</span> Yash Saxena</p>
     </footer>
 
     <script>
-        // Typing effect
+        document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+        // Typing effect: the text is already in the HTML, so it still shows without JavaScript.
         const typingText = document.querySelector('.typing');
-        const text = "Aspiring Python Developer | Future AI & ML Engineer";
-        let index = 0;
-        function type() {
-            if (index < text.length) {
-                typingText.textContent += text.charAt(index);
-                index++;
-                setTimeout(type, 100);
-            }
+        const text = typingText.textContent;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) {
+            typingText.textContent = '';
+            typingText.classList.add('is-typing');
+            let index = 0;
+            (function type() {
+                if (index < text.length) {
+                    typingText.textContent += text.charAt(index++);
+                    setTimeout(type, 70);
+                }
+            })();
         }
-        type();
 
         // Scroll reveal
         const reveals = document.querySelectorAll('.reveal');
         const revealOnScroll = () => {
             reveals.forEach(reveal => {
-                const rect = reveal.getBoundingClientRect();
-                if (rect.top < window.innerHeight - 100) {
-                    reveal.classList.add('active');
-                }
+                if (reveal.getBoundingClientRect().top < window.innerHeight - 80) reveal.classList.add('active');
             });
         };
-        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('scroll', revealOnScroll, { passive: true });
         revealOnScroll();
 
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+        // The local test server can't receive forms; Netlify does once live.
+        const form = document.querySelector('form[name="contact"]');
+        if (['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+            form.addEventListener('submit', e => { e.preventDefault(); location.href = 'thanks.html'; });
+        }
     </script>
 </body>
 </html>
